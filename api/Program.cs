@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("Planner")
-    ?? "server=localhost;port=3306;database=meal-planner-2;user=root;password=robin;";
+    ?? "server=localhost;port=3306;database=meal-planner-3;user=root;password=robin;";
 
 builder.Services.AddDbContext<PlannerDbContext>(opt =>
     opt.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
