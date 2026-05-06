@@ -1,0 +1,162 @@
+<!-- Page header -->
+<header class="page-header">
+  <div>
+    <h1 class="title">Shopping List</h1>
+    <p class="subtitle">Generate a shopping list from a meal plan, then track what you buy.</p>
+  </div>
+</header>
+
+<!-- Generate bar -->
+<section class="generate-bar" aria-label="Generate shopping list">
+  <mat-form-field appearance="outline" class="plan-select">
+    <mat-label>Select a plan</mat-label>
+    <mat-select [formControl]="planCtrl">
+      @for (plan of plans(); track plan.id) {
+        <mat-option [value]="plan.id">{{ plan.name }}</mat-option>
+      }
+      @if (loadingPlans()) {
+        <mat-option disabled>Loading plans…</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    color="primary"
+    class="generate-btn"
+    [disabled]="planCtrl.value == null || generating()"
+    (click)="generate()">
+    @if (generating()) {
+      <mat-progress-spinner diameter="18" mode="indeterminate" />
+    } @else {
+      <mat-icon>add_shopping_cart</mat-icon>
+    }
+    Generate
+  </button>
+</section>
+
+<!-- Error message -->
+@if (errorMsg()) {
+  <p class="error-msg" role="alert">
+    <mat-icon>error_outline</mat-icon>
+    {{ errorMsg() }}
+  </p>
+}
+
+<!-- Recent lists chips -->
+@if (recentLists().length > 0) {
+  <section class="recent-section" aria-label="Recent shopping lists">
+    <span class="recent-label">Recent:</span>
+    <mat-chip-set>
+      @for (summary of recentLists(); track summary.id) {
+        <mat-chip
+          [class.active-chip]="isActive(summary.id)"
+          (click)="loadList(summary.id)"
+          role="button"
+          [attr.aria-pressed]="isActive(summary.id)">
+          {{ summary.name || ('List #' + summary.id) }}
+          <span class="chip-count">&nbsp;({{ summary.itemCount }})</span>
+        </mat-chip>
+      }
+    </mat-chip-set>
+  </section>
+}
+
+<!-- Active list panel -->
+@if (loadingActive()) {
+  <div class="skeleton-panel">
+    <div class="skeleton-title"></div>
+    <div class="skeleton-row"></div>
+    <div class="skeleton-row"></div>
+    <div class="skeleton-row"></div>
+  </div>
+} @else if (activeList()) {
+  <section class="list-panel" aria-label="Active shopping list">
+    <!-- Panel header -->
+    <div class="list-header">
+      <div class="list-meta">
+        <h2 class="list-title">{{ activeList()!.name || ('Shopping List #' + activeList()!.id) }}</h2>
+        <span class="list-date">Generated {{ activeList()!.generatedAt | date:'medium' }}</span>
+      </div>
+      <button
+        mat-stroked-button
+        [disabled]="exportingCsv()"
+        (click)="exportCsv()"
+        aria-label="Export as CSV">
+        @if (exportingCsv()) {
+          <mat-progress-spinner diameter="16" mode="indeterminate" />
+        } @else {
+          <mat-icon>download</mat-icon>
+        }
+        Export CSV
+      </button>
+    </div>
+
+    <!-- Items table -->
+    @if (activeList()!.items.length === 0) {
+      <app-empty-state
+        icon="check_circle_outline"
+        title="No items"
+        body="This shopping list has no ingredients." />
+    } @else {
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="activeList()!.items" class="items-table" aria-label="Shopping list items">
+
+          <!-- Checkbox / purchased -->
+          <ng-container matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef class="col-check">Done</th>
+            <td mat-cell *matCellDef="let item" class="col-check">
+              <mat-checkbox
+                [checked]="item.isPurchased"
+                (change)="toggleItem(item)"
+                [attr.aria-label]="'Mark ' + item.ingredientName + ' as purchased'" />
+            </td>
+          </ng-container>
+
+          <!-- Ingredient name -->
+          <ng-container matColumnDef="ingredient">
+            <th mat-header-cell *matHeaderCellDef>Ingredient</th>
+            <td mat-cell *matCellDef="let item" [class.purchased]="item.isPurchased">
+              {{ item.ingredientName }}
+            </td>
+          </ng-container>
+
+          <!-- Quantity -->
+          <ng-container matColumnDef="quantity">
+            <th mat-header-cell *matHeaderCellDef class="col-number">Qty</th>
+            <td mat-cell *matCellDef="let item" class="col-number" [class.purchased]="item.isPurchased">
+              {{ formatQuantity(item.quantity) }}
+            </td>
+          </ng-container>
+
+          <!-- Unit -->
+          <ng-container matColumnDef="unit">
+            <th mat-header-cell *matHeaderCellDef>Unit</th>
+            <td mat-cell *matCellDef="let item" [class.purchased]="item.isPurchased">
+              {{ formatUnit(item.unit) }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <!-- Footer progress -->
+      <footer class="list-footer">
+        <mat-progress-bar
+          mode="determinate"
+          [value]="progressValue()"
+          aria-label="Purchased items progress" />
+        <p class="progress-text">
+          {{ purchasedCount() }} of {{ totalCount() }} purchased
+        </p>
+      </footer>
+    }
+  </section>
+} @else if (!loadingLists() && recentLists().length === 0) {
+  <app-empty-state
+    icon="shopping_cart"
+    title="No shopping lists yet"
+    body="Pick a meal plan above and click Generate to create your first shopping list." />
+}

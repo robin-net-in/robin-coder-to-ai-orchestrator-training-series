@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SavorPlan - Smart Meal Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        }
+        .tab-active {
+            color: #10b981;
+            border-bottom: 2px solid #10b981;
+        }
+        .meal-card:hover .swap-btn {
+            opacity: 1;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- App Container -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col">
+            <div class="p-6">
+                <div class="flex items-center gap-2 text-emerald-600 font-bold text-2xl">
+                    <i data-lucide="utensils-crossed"></i>
+                    <span>SavorPlan</span>
+                </div>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2 mt-4">
+                <button onclick="showSection('planner')" class="nav-link flex items-center gap-3 w-full p-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all text-slate-600 font-medium">
+                    <i data-lucide="calendar"></i> 7-Day Plan
+                </button>
+                <button onclick="showSection('recipes')" class="nav-link flex items-center gap-3 w-full p-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all text-slate-600 font-medium">
+                    <i data-lucide="book-open"></i> My Recipes
+                </button>
+                <button onclick="showSection('pantry')" class="nav-link flex items-center gap-3 w-full p-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all text-slate-600 font-medium">
+                    <i data-lucide="refrigerator"></i> Pantry
+                </button>
+                <button onclick="showSection('shopping')" class="nav-link flex items-center gap-3 w-full p-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all text-slate-600 font-medium">
+                    <i data-lucide="shopping-basket"></i> Shopping List
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-100">
+                <div class="p-4 bg-emerald-50 rounded-2xl">
+                    <p class="text-xs text-emerald-700 font-semibold mb-1 uppercase tracking-wider">Weekly Budget</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-emerald-900">₹2,450 <span class="text-sm font-normal text-slate-500">/ 2500</span></span>
+                    </div>
+                    <div class="w-full bg-emerald-200 h-1.5 rounded-full mt-2">
+                        <div class="bg-emerald-600 h-1.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- Header -->
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-10">
+                <h1 id="section-title" class="text-xl font-bold text-slate-800">Weekly Planner</h1>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-slate-400 hover:text-slate-600 transition-colors">
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm border border-emerald-200">
+                        A
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div id="content-viewport" class="flex-1 overflow-y-auto p-8">
+                
+                <!-- Section: Planner -->
+                <section id="section-planner" class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-tight">Your 7-Day Plan</h2>
+                            <p class="text-slate-500">Plan your meals in seconds with our AI generator.</p>
+                        </div>
+                        <button onclick="generatePlan()" class="gradient-bg text-white px-6 py-3 rounded-2xl font-semibold flex items-center gap-2 hover:shadow-lg hover:shadow-emerald-200 transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Generate New Plan
+                        </button>
+                    </div>
+
+                    <div id="planner-grid" class="grid grid-cols-1 md:grid-cols-7 gap-4">
+                        <!-- Days will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Section: Recipes -->
+                <section id="section-recipes" class="hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold tracking-tight">Recipe Book</h2>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Search recipes..." class="px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <button class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add Recipe
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="recipes-grid">
+                        <!-- Recipes will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Section: Pantry -->
+                <section id="section-pantry" class="hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold tracking-tight">Pantry Inventory</h2>
+                        <button onclick="addPantryItem()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl flex items-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Add Item
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-6 py-4 text-sm font-semibold text-slate-600">Ingredient</th>
+                                    <th class="px-6 py-4 text-sm font-semibold text-slate-600">Category</th>
+                                    <th class="px-6 py-4 text-sm font-semibold text-slate-600">Status</th>
+                                    <th class="px-6 py-4 text-sm font-semibold text-slate-600 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pantry-list">
+                                <!-- Pantry items injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Shopping -->
+                <section id="section-shopping" class="hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-tight">Shopping List</h2>
+                            <p class="text-slate-500">Items needed for this week's plan (Pantry items subtracted).</p>
+                        </div>
+                        <button onclick="exportCSV()" class="bg-slate-800 text-white px-4 py-2 rounded-xl flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+                        </button>
+                    </div>
+                    <div class="max-w-2xl mx-auto space-y-2" id="shopping-list-container">
+                        <!-- Shopping list items -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification" class="fixed bottom-8 right-8 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="text-emerald-400"></i>
+        <span id="notification-msg">Plan generated!</span>
+    </div>
+
+    <script>
+        // --- State Management ---
+        const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const CATEGORIES = ['Breakfast', 'Lunch', 'Dinner'];
+        
+        let state = {
+            recipes: [
+                { id: 1, name: 'Palak Paneer', time: '30m', cal: 450, cost: 220, img: '🥬', tags: ['Vegetarian', 'Quick'] },
+                { id: 2, name: 'Quinoa Salad', time: '15m', cal: 320, cost: 180, img: '🥗', tags: ['Vegan', 'Low Carb'] },
+                { id: 3, name: 'Lentil Soup', time: '40m', cal: 280, cost: 120, img: '🥣', tags: ['Vegetarian', 'Budget'] },
+                { id: 4, name: 'Chickpea Curry', time: '25m', cal: 410, cost: 150, img: '🥘', tags: ['Vegetarian', 'High Protein'] },
+                { id: 5, name: 'Tofu Stir Fry', time: '20m', cal: 350, cost: 200, img: '🥢', tags: ['Vegan', 'Quick'] },
+                { id: 6, name: 'Oatmeal & Fruit', time: '10m', cal: 300, cost: 80, img: '🍓', tags: ['Breakfast', 'Quick'] },
+                { id: 7, name: 'Paneer Wrap', time: '15m', cal: 380, cost: 110, img: '🌯', tags: ['Lunch', 'Fast Food'] }
+            ],
+            pantry: [
+                { id: 1, name: 'Basmati Rice', category: 'Grains', stock: 'Low' },
+                { id: 2, name: 'Cumin Seeds', category: 'Spices', stock: 'Full' },
+                { id: 3, name: 'Spinach', category: 'Vegetables', stock: 'Empty' },
+                { id: 4, name: 'Tofu', category: 'Proteins', stock: 'Low' }
+            ],
+            mealPlan: {},
+            shoppingList: []
+        };
+
+        // --- Initialization ---
+        window.onload = () => {
+            lucide.createIcons();
+            generateInitialPlan();
+            renderPantry();
+            renderRecipes();
+            showSection('planner');
+        };
+
+        // --- Routing/Navigation ---
+        function showSection(sectionId) {
+            // Hide all sections
+            ['planner', 'recipes', 'pantry', 'shopping'].forEach(id => {
+                document.getElementById(`section-${id}`).classList.add('hidden');
+            });
+            // Show target
+            document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+            
+            // Update UI elements
+            document.getElementById('section-title').innerText = 
+                sectionId.charAt(0).toUpperCase() + sectionId.slice(1) + (sectionId === 'planner' ? '' : '');
+            
+            // Re-render specifics
+            if(sectionId === 'shopping') updateShoppingList();
+            
+            // Update Sidebar styles (Simplified for this demo)
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('bg-emerald-50', 'text-emerald-600');
+            });
+        }
+
+        // --- Planner Logic ---
+        function generateInitialPlan() {
+            DAYS.forEach(day => {
+                state.mealPlan[day] = {
+                    Breakfast: state.recipes[5],
+                    Lunch: state.recipes[Math.floor(Math.random() * 5)],
+                    Dinner: state.recipes[Math.floor(Math.random() * 5)]
+                };
+            });
+            renderPlanner();
+        }
+
+        function generatePlan() {
+            // Simulate AI delay
+            const btn = event.currentTarget;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Thinking...`;
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                generateInitialPlan();
+                notify("New 7-day plan generated!");
+                btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Generate New Plan`;
+                lucide.createIcons();
+            }, 800);
+        }
+
+        function renderPlanner() {
+            const grid = document.getElementById('planner-grid');
+            grid.innerHTML = '';
+
+            DAYS.forEach(day => {
+                const dayCol = document.createElement('div');
+                dayCol.className = 'flex flex-col gap-3';
+                
+                let dayHtml = `<div class="font-bold text-slate-500 text-xs uppercase tracking-widest text-center py-2">${day}</div>`;
+                
+                CATEGORIES.forEach(cat => {
+                    const meal = state.mealPlan[day][cat];
+                    dayHtml += `
+                        <div class="meal-card group relative bg-white p-3 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all cursor-pointer">
+                            <button onclick="swapMeal('${day}', '${cat}')" class="swap-btn opacity-0 absolute -top-2 -right-2 bg-white border border-slate-200 shadow-lg rounded-full p-1.5 text-emerald-600 hover:scale-110 transition-all">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                            </button>
+                            <div class="text-2xl mb-1">${meal.img}</div>
+                            <div class="text-[10px] font-bold text-emerald-600 uppercase mb-0.5">${cat}</div>
+                            <div class="text-xs font-bold truncate leading-tight">${meal.name}</div>
+                            <div class="flex items-center gap-2 mt-2 text-[10px] text-slate-400">
+                                <span class="flex items-center gap-0.5"><i data-lucide="clock" class="w-2.5 h-2.5"></i> ${meal.time}</span>
+                                <span class="flex items-center gap-0.5"><i data-lucide="zap" class="w-2.5 h-2.5"></i> ${meal.cal}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                dayCol.innerHTML = dayHtml;
+                grid.appendChild(dayCol);
+            });
+            lucide.createIcons();
+        }
+
+        function swapMeal(day, cat) {
+            const currentId = state.mealPlan[day][cat].id;
+            let nextIndex = state.recipes.findIndex(r => r.id === currentId) + 1;
+            if (nextIndex >= state.recipes.length) nextIndex = 0;
+            
+            state.mealPlan[day][cat] = state.recipes[nextIndex];
+            renderPlanner();
+            notify(`Swapped ${cat} for ${day}`);
+        }
+
+        // --- Recipe Logic ---
+        function renderRecipes() {
+            const grid = document.getElementById('recipes-grid');
+            grid.innerHTML = state.recipes.map(recipe => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all group">
+                    <div class="h-32 bg-slate-50 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">
+                        ${recipe.img}
+                    </div>
+                    <div class="p-4">
+                        <div class="flex gap-1 mb-2">
+                            ${recipe.tags.map(t => `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full">${t}</span>`).join('')}
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-1">${recipe.name}</h3>
+                        <div class="flex items-center justify-between mt-3 text-sm">
+                            <span class="text-slate-500 font-medium">₹${recipe.cost}</span>
+                            <button class="text-emerald-600 font-bold hover:underline">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Pantry Logic ---
+        function renderPantry() {
+            const list = document.getElementById('pantry-list');
+            list.innerHTML = state.pantry.map(item => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-6 py-4 font-medium text-slate-800">${item.name}</td>
+                    <td class="px-6 py-4 text-sm text-slate-500">${item.category}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                            item.stock === 'Full' ? 'bg-emerald-100 text-emerald-700' : 
+                            item.stock === 'Low' ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'
+                        }">${item.stock}</span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-slate-400 hover:text-rose-500 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addPantryItem() {
+            const name = prompt("Ingredient name?");
+            if(!name) return;
+            state.pantry.push({
+                id: Date.now(),
+                name: name,
+                category: 'General',
+                stock: 'Full'
+            });
+            renderPantry();
+            notify(`Added ${name} to pantry`);
+        }
+
+        // --- Shopping Logic ---
+        function updateShoppingList() {
+            // This is a mockup of the "subtract pantry" logic
+            const container = document.getElementById('shopping-list-container');
+            const items = [
+                { name: 'Fresh Spinach', qty: '200g', price: 40 },
+                { name: 'Paneer Cubes', qty: '500g', price: 180 },
+                { name: 'Chickpeas', qty: '1kg', price: 90 },
+                { name: 'Coconut Milk', qty: '2 tins', price: 120 },
+                { name: 'Basmati Rice', qty: '1kg', price: 110 }
+            ];
+            
+            state.shoppingList = items;
+
+            container.innerHTML = items.map(item => `
+                <div class="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="w-5 h-5 border-2 border-emerald-500 rounded cursor-pointer hover:bg-emerald-50"></div>
+                        <div>
+                            <p class="font-bold text-slate-800">${item.name}</p>
+                            <p class="text-xs text-slate-400">${item.qty}</p>
+                        </div>
+                    </div>
+                    <span class="font-semibold text-slate-600">₹${item.price}</span>
+                </div>
+            `).join('');
+        }
+
+        function exportCSV() {
+            const headers = "Item,Quantity,Estimated Price\n";
+            const rows = state.shoppingList.map(i => `${i.name},${i.qty},${i.price}`).join("\n");
+            const blob = new Blob([headers + rows], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'shopping_list.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            notify("CSV Exported successfully!");
+        }
+
+        // --- UI Feedback ---
+        function notify(msg) {
+            const el = document.getElementById('notification');
+            document.getElementById('notification-msg').innerText = msg;
+            el.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                el.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
