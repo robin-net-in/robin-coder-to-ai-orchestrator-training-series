@@ -1,0 +1,5 @@
+Read CLAUDE.md — dietary rules live in api/Domain/Constraints/ only.
+
+Add the rules engine: an IConstraint contract plus two starter rules
+— dietary tag matching (hard-reject) and a calorie cap (soft scoring).
+Both should compose so future rules drop in without touching the engine.

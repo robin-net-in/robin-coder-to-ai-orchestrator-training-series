@@ -1,0 +1,1 @@
+Plan approved (with the change agreed). Apply slice by slice. After each file, show diff. dotnet build must stay green.

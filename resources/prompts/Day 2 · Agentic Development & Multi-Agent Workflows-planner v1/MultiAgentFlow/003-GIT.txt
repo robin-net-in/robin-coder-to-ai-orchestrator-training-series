@@ -1,0 +1,4 @@
+git add -A
+git commit -m "v1: shopping list + legacy + demo trace"
+git tag live-demo-2-v1
+

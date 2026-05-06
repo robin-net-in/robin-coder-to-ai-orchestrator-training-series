@@ -1,0 +1,78 @@
+Extract a single recipe from this messy HTML and return only valid JSON:
+
+{
+  "name": "",
+  "ingredients": [],
+  "steps": [],
+  "tags": []
+}
+
+HTML:
+<html>
+<head>
+  <title>My Food Diary - Best Homemade Aloo Paratha</title>
+  <meta name="description" content="A family recipe for aloo paratha">
+</head>
+<body>
+  <div class="navbar">Home | Recipes | Travel | Contact</div>
+
+  <article>
+    <h1>Grandma’s Aloo Paratha Recipe</h1>
+
+    <p class="intro">
+      This is my favorite breakfast from childhood. Before we begin,
+      please subscribe to my newsletter!
+    </p>
+
+    <div class="ad-box">
+      Buy our premium spice box today! Limited offer!
+    </div>
+
+    <section id="recipe-card">
+      <h2>Ingredients</h2>
+      <ul>
+        <li>2 cups whole wheat flour</li>
+        <li>3 medium potatoes, boiled and mashed</li>
+        <li>1 small onion, finely chopped</li>
+        <li>2 green chilies, chopped</li>
+        <li>1 tsp cumin seeds</li>
+        <li>1 tsp garam masala</li>
+        <li>1/2 tsp red chili powder</li>
+        <li>Salt to taste</li>
+        <li>2 tbsp coriander leaves, chopped</li>
+        <li>Ghee or oil for roasting</li>
+      </ul>
+
+      <h2>Method</h2>
+      <ol>
+        <li>Mix wheat flour with water and knead into a soft dough.</li>
+        <li>Rest the dough for 15 minutes.</li>
+        <li>Mix mashed potatoes, onion, chilies, cumin, garam masala, chili powder, salt, and coriander.</li>
+        <li>Divide dough and potato filling into equal portions.</li>
+        <li>Roll one dough ball, place filling inside, seal, and flatten gently.</li>
+        <li>Roll again into a paratha.</li>
+        <li>Cook on a hot tawa using ghee or oil until golden brown on both sides.</li>
+        <li>Serve hot with curd, pickle, or butter.</li>
+      </ol>
+
+      <div class="tags">
+        Tags:
+        <span>Indian</span>
+        <span>Breakfast</span>
+        <span>Vegetarian</span>
+        <span>North Indian</span>
+      </div>
+    </section>
+
+    <div class="comments">
+      <h3>Reader Comments</h3>
+      <p>Can I make this without onion?</p>
+      <p>My kids loved this recipe!</p>
+    </div>
+
+    <footer>
+      Copyright 2026 My Food Diary
+    </footer>
+  </article>
+</body>
+</html>

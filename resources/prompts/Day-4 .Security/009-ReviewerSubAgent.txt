@@ -1,0 +1,8 @@
+Run all three:
+  dotnet test
+  ng test --watch=false
+  npx playwright test --reporter=list
+
+Then spawn the reviewer sub-agent. Review the full diff against
+.kiro/specs/pantry/design.md. List any gaps. Be strict about the
+audit-log requirement (FR-303).

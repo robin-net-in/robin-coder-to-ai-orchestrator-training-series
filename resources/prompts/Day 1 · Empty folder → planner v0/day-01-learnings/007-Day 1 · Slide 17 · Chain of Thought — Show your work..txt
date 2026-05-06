@@ -1,0 +1,13 @@
+# Naive (run first):
+Plan a 7-day vegan menu under 1800 kcal/day, no repeats, $40 budget.
+Return JSON.
+
+# Chain of Thought (run second, fresh context):
+Plan that menu. First:
+  1. List candidate vegan recipes.
+  2. Compute kcal & cost for each.
+  3. Reject duplicates. Reject anything blowing the cap.
+  4. THEN return JSON of the final 7 meals.
+
+# Compare both outputs aloud.
+

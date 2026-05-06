@@ -1,0 +1,16 @@
+1.2  Schema design  (3-4 min)  [Claude Code]  [PLAN-FIRST]
+Read CLAUDE.md and PRD from artifacts\meal-planner-prd.md,
+sections   Recipes, Planner, and Appendix
+(Core Data Model). If the meal-planner-prd.md isn't available, use this brief:
+"Recipes have ingredients and dietary tags; tags have a stable slug.
+A user has a profile with dietary slugs and budget caps; later we'll
+add shopping lists and a pantry."
+
+Design the v0 MySQL schema. Cover only what v0 needs: recipes,
+ingredients, dietary tags, recipe-tag join. Propose:
+  - Tables, columns, types, indexes, foreign keys.
+  - 2-3 design decisions you're uncertain about + your recommendation.
+  - Whether to use a composite PK on the join, or a synthetic id.
+
+Output: a markdown table per table, plus the open questions.
+Don't write SQL yet.

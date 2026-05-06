@@ -1,0 +1,11 @@
+@workspace Where do dietary rules live in this repo?
+
+Don't grep — use semantic search. The phrase "dietary rules" doesn't
+appear in any file. Cite file paths and the function or class that
+owns the logic. Explain why the embedding match worked despite the
+term mismatch.
+
+
+
+I am sitting on the river bank, waiting for my girlfriend.
+I am waiting at the bank for my cheque to clear.

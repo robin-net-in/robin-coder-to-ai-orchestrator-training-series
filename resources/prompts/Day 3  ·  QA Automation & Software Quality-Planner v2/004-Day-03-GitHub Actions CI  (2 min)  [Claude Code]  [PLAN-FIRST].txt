@@ -1,0 +1,6 @@
+.github/workflows/ci.yml on push + pull_request:
+  - .NET unit tests.
+  - Full Playwright + a11y (mysql + api + web running).
+  - Placeholder job for AI PR reviewer.
+
+Plan: job graph + trickiest service-startup step. Don't write YAML yet.

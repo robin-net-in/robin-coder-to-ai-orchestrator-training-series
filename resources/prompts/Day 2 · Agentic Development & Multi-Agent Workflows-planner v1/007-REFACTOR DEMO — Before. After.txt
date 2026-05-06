@@ -1,0 +1,11 @@
+Read api/Legacy/MealLogic.cs and CLAUDE.md.
+Walk slice 1 of the 5-slice refactor: extract the IConstraint pipeline
+out of MealLogic.cs into the existing api/Domain/Constraints/ folder.
+Slices 2-5 are out of scope today.
+Plan-first. Show:
+ - Which lines move out of MealLogic.cs.
+ - Which new files appear in api/Domain/Constraints/.
+ - How the existing callers are updated.
+ - Whether MealLogic.cs is deleted at end of slice 1 (no — slice 5).
+ - One open question.
+Don't edit yet.

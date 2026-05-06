@@ -1,0 +1,12 @@
+Read CLAUDE.md and PRD section 5.2 (FR-101 through FR-107).
+
+We have schema and entities. Build the recipe-management feature on
+the .NET side: an endpoint group following CLAUDE.md conventions.
+
+Plan-first. Show me:
+  - Files you'll create.
+  - Endpoint surface (paths, request/response shapes).
+  - One thing you're unsure about + your recommendation.
+  - How validation errors are returned.
+
+Don't edit yet.

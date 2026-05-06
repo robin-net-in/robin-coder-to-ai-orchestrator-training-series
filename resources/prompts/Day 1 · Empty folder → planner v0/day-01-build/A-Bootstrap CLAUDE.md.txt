@@ -1,0 +1,19 @@
+You're joining the Recipe & Meal Planner project. Empty repo.
+
+Create CLAUDE.md at the repo root — the canonical project memory.
+Stack: .NET 8 minimal APIs + EF Core, MySQL 8, Angular Latest + Material,
+xUnit, Playwright (later).
+
+Conventions to lock in:
+  - Schema-first: the SQL migration is the source of truth. Entities
+    mirror migrations, never the other way around.
+  - Named SQL migrations only — no EF auto-numbering.
+  - Repository pattern (IRepository<T>); no DbContext in handlers.
+  - Record types for DTOs. System.Text.Json only.
+  - Angular standalone components; no NgModules.
+  - Don't list: LINQ-to-SQL, npm without bundle justification,
+    bypassing IRepository<T>, secrets in prompts.
+  - I will run migrations manually.
+
+Keep it under ~60 lines. Include a Glossary with: Constraint, Plan,
+Pantry. Format: a single CLAUDE.md, diff first.

@@ -1,0 +1,3 @@
+Wear the security-engineer hat. Audit the codebase. Tag findings as
+fix-now / plan / defer / ignore. Cite paths + lines. Cap at 8 —
+highest-leverage first. Don't fix yet.

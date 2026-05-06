@@ -1,0 +1,17 @@
+# Same task, 4 different invocations. Demo by switching tools live.
+
+# Task: "explain the constraint engine in this repo and cite call sites"
+
+# Claude Code:
+claude
+> @api explain the constraint engine and its callers
+
+# Antigravity (workspace task):
+"Map and explain the constraint engine, cite files."
+
+
+# Copilot (chat):
+@workspace /explain the constraint engine and list callers.
+
+# Kiro (chat, with .kiro/steering/ already loaded):
+Explain the constraint engine. Cite files and call sites.

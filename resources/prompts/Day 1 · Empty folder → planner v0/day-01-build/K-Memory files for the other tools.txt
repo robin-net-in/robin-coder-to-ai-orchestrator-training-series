@@ -1,0 +1,2 @@
+ 
+Mirror CLAUDE.md into the conventions of the other four tools we cover in training: Cursor, Antigravity, Copilot, Kiro. Same content, each tool's native phrasing and file location.

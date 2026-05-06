@@ -1,0 +1,2 @@
+ Spawn backend, frontend, db. Task: ship shopping-list export.
+ Plan first, then each lane in parallel. Reviewer integrates

@@ -1,0 +1,12 @@
+# Step 1 - RED:
+TDD demo. Write the failing tests for a VeganConstraint:
+ 1. Vegan recipe + vegan profile → 1.0
+ 2. Non-vegan recipe + vegan profile → 0.0
+ 3. Non-vegan profile → 1.0 (no gating)
+ 4. Empty profile slug list → doesn't throw
+Tests in tests/MealPlanner.Api.Tests/Constraints/VeganConstraintTests.cs.
+Don't implement the class — the build should fail.
+
+# Step 2 - GREEN:
+Now write api/Domain/Constraints/VeganConstraint.cs to make all four
+pass. Minimal code only.

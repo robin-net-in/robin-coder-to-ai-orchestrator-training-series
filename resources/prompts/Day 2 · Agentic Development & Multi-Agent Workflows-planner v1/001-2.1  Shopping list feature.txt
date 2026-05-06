@@ -1,0 +1,14 @@
+Read CLAUDE.md and PRD section 5.5 (Shopping list, FR-401–FR-404).
+
+We're shipping shopping-list export end-to-end today. DB-first: design
+the schema additions, then derive entities, then build the endpoint
+group with a CSV export, then a Material UI page on /shopping.
+
+Plan-first. Show me:
+  - The migration name and the new tables.
+  - Endpoint surface (incl. /export.csv and how you'll handle CSV
+    escaping).
+  - The Angular component shape (table + checkboxes + export button).
+  - One thing you're uncertain about + your recommendation.
+
+Don't edit yet.

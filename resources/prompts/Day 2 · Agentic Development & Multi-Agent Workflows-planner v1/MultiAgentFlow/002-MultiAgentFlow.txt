@@ -1,0 +1,10 @@
+Proceed  
+ 1. Write the new migration (00x_*.sql)  
+  2. Mirror in C# entities + DbContext registration.
+  3. Build the endpoint group; wire it into Program.cs.
+  4. Build the Angular component; add the route + sidenav link.
+
+Spawn backend, frontend, db. Task: ship shopping-list export.
+Plan first, then each lane in parallel. Reviewer integrates
+
+

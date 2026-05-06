@@ -1,0 +1,10 @@
+Stage everything. Show me:
+  git diff --stat
+  git status
+
+Then do an AI PR review: read the full diff and post inline comments
+tagged [required] / [suggestion] / [note] / [nit]. Cite CLAUDE.md where
+relevant. Wait for my human-merge.
+
+After I merge: draft release notes from the new commits, grouped by
+user-visible / internal. v0.3.0.

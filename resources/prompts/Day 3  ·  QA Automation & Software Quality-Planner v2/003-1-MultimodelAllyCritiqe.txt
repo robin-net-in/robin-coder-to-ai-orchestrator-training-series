@@ -1,0 +1,19 @@
+# Two-pass audit. Both passes on /recipes.
+
+# Pass 1 - axe-core (deterministic):
+cd tests/playwright && npx playwright test specs/a11y.spec.ts --reporter=list
+
+# Paste violations into the agent:
+I just ran axe on the /recipes page. Output:
+<paste violations>
+
+Triage these. For each: severity, root cause, one-line fix.
+
+# Pass 2 - multimodal critique:
+# Take a screenshot of the page (Playwright trace, devtools, or
+# Cmd-Shift-4). Send the image to a multimodal model.
+
+Read this screenshot of the /recipes page. Critique it for
+accessibility — contrast, font-weight legibility, decorative-vs-
+meaningful colour use, label clarity. Catch what axe missed.
+<image>

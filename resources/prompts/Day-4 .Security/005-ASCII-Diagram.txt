@@ -1,0 +1,7 @@
+Produce two artifacts, ASCII only:
+
+1. Component diagram: who calls whom (web → api → db, with auth boundary).
+2. ER schema for the three tables: pantries, pantry_items, pantry_audit.
+   Show PK, FK, indexes. Mark pantry_audit as APPEND-ONLY.
+
+Pause for my review before writing any files.

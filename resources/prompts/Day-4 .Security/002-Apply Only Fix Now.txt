@@ -1,0 +1,11 @@
+mkdir temp\.trivy-cache -Force | Out-Null
+
+docker run --rm `
+  -v "${PWD}:/src" `
+  -v "${PWD}\temp\.trivy-cache:/root/.cache/" `
+  aquasec/trivy:latest fs `
+  --scanners vuln,secret,misconfig `
+  --skip-dirs node_modules,bin,obj,dist,.angular,coverage,.git,temp `
+  --format json `
+  --output /src/temp/trivy.json `
+  /src

@@ -1,0 +1,9 @@
+ 
+Plan approved. Apply in this order — schema-first:
+  1. Write the new migration (002_*.sql) and confirm.
+  2. Mirror in C# entities + DbContext registration.
+  3. Build the endpoint group; wire it into Program.cs.
+  4. Build the Angular component; add the route + sidenav link.
+
+After each step, show me the diff and confirm the relevant build is
+green (dotnet build for steps 1-3, ng build for step 4).

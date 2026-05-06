@@ -1,0 +1,21 @@
+Set up tests/playwright/ as a separate Node project. Cover the
+recipes page and shopping page. Roles + labels for selectors. Add
+an a11y suite using axe-core/playwright.
+
+Plan-first. Show:
+  - Folder structure (specs/ + pages/ + fixtures/).
+  - What each page object exposes.
+  - Fixture wiring.
+  - CI implications.
+
+Don't install or write code yet.
+
+
+
+
+
+
+
+
+
+

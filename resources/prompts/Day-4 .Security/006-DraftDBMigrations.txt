@@ -1,0 +1,8 @@
+Draft db/migrations/003_add_pantry.sql.
+  - Three tables matching your ER schema.
+  - pantry_audit: timestamp, action ENUM('add','remove'), actor_id, item snapshot.
+  - Add CHECK on action; no UPDATE/DELETE grants on the audit table.
+
+Show me the SQL. I will apply the migration manually.
+
+Then mirror the entities in api/Domain/Pantry.cs and PantryItem.cs.

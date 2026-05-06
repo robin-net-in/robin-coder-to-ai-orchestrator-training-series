@@ -1,0 +1,10 @@
+mkdir meal-planner && cd meal-planner && git init
+mkdir api web db tests .github
+code .
+ 
+ 
+ 
+▶  0.3  Confirm tooling  (30 sec)  [shell]  
+dotnet --version       # expects 8.x
+node --version         # expects 20.x
+docker --version

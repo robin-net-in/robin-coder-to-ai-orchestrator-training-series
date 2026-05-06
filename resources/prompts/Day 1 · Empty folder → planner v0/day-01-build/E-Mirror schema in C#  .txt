@@ -1,0 +1,11 @@
+Read CLAUDE.md and 001_initial.sql.
+
+Schema-first reminder: SQL is the source of truth. Mirror it in C#
+precisely. Don't add columns that aren't there.
+
+Build:
+  - Entities for each table (api/Domain/).
+  - PlannerDbContext with relationships and cascade rules.
+  - Generic IRepository<T> in api/Repositories/.
+  - The .csproj with packages you need.
+

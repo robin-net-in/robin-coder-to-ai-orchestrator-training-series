@@ -1,0 +1,18 @@
+# Run each of the five and let the agent describe what it sees.
+
+# 1. @workspace
+@workspace summarise this repo in three bullets.
+
+# 2. @terminal
+# In a separate terminal: dotnet build (let it succeed). Then:
+@terminal what was the last build's warning count and where?
+
+# 3. @file
+@file:api/Domain/Constraints/DietaryRuleEvaluator.cs explain this in
+three bullets aimed at a junior engineer.
+
+# 4. @web (where supported)
+@web what's the latest stable EF Core 8 minor version?
+
+# 5. @MCP (custom data)
+@<your-mcp-server> ... (e.g., your Jira MCP for a ticket reference)

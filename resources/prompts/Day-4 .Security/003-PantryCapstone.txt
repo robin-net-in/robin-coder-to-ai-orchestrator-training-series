@@ -1,0 +1,12 @@
+Capstone build. DB-first.
+
+Read PRD section ### Pantry (Pantry, FR-301–FR-304) if available, else use:
+"A household tracks ingredients on hand. Auth required. Append-only
+audit log."
+
+Produce the Kiro spec under .kiro/specs/pantry/:
+  - requirements.md
+  - design.md (architecture, schema, endpoint table, security checklist)
+  - tasks.md (T01–T12 — T01–T06 today, T07–T12 for Day 5)
+
+T01 must be the migration. Don't edit code yet.

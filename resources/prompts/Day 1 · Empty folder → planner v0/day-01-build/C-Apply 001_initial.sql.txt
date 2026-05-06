@@ -1,0 +1,4 @@
+Schema approved (with the recommendations). Write
+db/migrations/001_initial.sql for MySQL 8 + InnoDB + utf8mb4_unicode_ci.
+Include the dietary_tags seed (vegan, vegetarian, gluten-free,
+lactose-free, low-carb, high-protein) via INSERT IGNORE.

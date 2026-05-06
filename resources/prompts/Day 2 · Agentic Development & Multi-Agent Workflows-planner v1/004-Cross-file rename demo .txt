@@ -1,0 +1,8 @@
+Live demo for slide 11 (Day 2). 
+
+Rename the C# class DietaryTag to
+DietLabel everywhere it appears — entity, DbContext, endpoints, Angular,
+tests. Critically: do NOT change the database column or the slug values
+(slugs are stable identifiers per CLAUDE.md).
+
+Show me the list of files you'll touch, then apply.

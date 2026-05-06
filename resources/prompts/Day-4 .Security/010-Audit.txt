@@ -1,0 +1,11 @@
+The reviewer is right — audit writes are missing. Add audit inserts to
+POST /pantry/items and DELETE /pantry/items/{id}. Wrap each handler in a
+single EF transaction so the mutation + audit row commit atomically.
+
+Then spawn the security sub-agent. Re-scan for:
+  - [Authorize] on every PantryEndpoint route
+  - parameterized SQL throughout (no string concat)
+  - no secrets in code/logs
+  - audit table grants restrict to INSERT only
+
+Report clean or list violations.

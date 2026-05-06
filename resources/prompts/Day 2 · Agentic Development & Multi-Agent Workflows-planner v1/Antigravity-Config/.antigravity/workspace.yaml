@@ -1,0 +1,221 @@
+# Antigravity workspace config — Recipe & Meal Planner
+# ----------------------------------------------------------------------
+# Multi-agent workspace definition. Drop this at the repo root in
+# `.antigravity/workspace.yaml`. Antigravity reads it on session start.
+#
+# Pairs with:
+#   - CLAUDE.md / .cursorrules / AGENTS.md / .github/copilot-instructions.md
+#     (the same conventions, in each tool's native phrasing).
+#   - 21_claude_subagents/ (the equivalent .claude/agents/*.md kit).
+#
+# Day-by-day expansion:
+#   v1 (Day 2): backend, frontend, db, reviewer.
+#   v2 (Day 3): + tester.
+#   v3 (Day 4): + security.
+# ----------------------------------------------------------------------
+
+workspace:
+  name: "Recipe & Meal Planner"
+  description: "Schema-first .NET 8 + MySQL 8 + Angular 17 reference project."
+  primary_instructions: CLAUDE.md
+  conventions:
+    - "Schema-first: SQL migration is the source of truth; entities mirror."
+    - "Repository pattern (IRepository<T>); no DbContext in handlers."
+    - "Record DTOs; System.Text.Json only."
+    - "Standalone Angular components only (no NgModules)."
+    - "Named SQL migrations only — no EF auto-numbering."
+    - "Audit logs are append-only (no UPDATE / DELETE on *_audit tables)."
+    - "Slugs are stable identifiers — never rename."
+    - "All endpoint groups carry [Authorize] unless explicitly public."
+
+# ---------- Worker agents ---------- #
+
+agents:
+  backend:
+    role: ".NET 8 + EF Core + MySQL specialist"
+    files: ["api/**"]
+    excludes: ["api/Legacy/**"]   # MealLogic.cs is the refactor target — read-only
+    tools: [edit, read, bash, search]
+    model: sonnet
+    instructions: |
+      You're the backend lane for the Recipe & Meal Planner.
+
+      Always do first:
+        1. Read CLAUDE.md.
+        2. Read every relevant migration in db/migrations/.
+
+      Schema-first. The SQL migration is the source of truth. Entities
+      mirror migrations — never the other way around.
+
+      All persistence through IRepository<T>. No DbContext in handlers.
+      Record DTOs. System.Text.Json only.
+      Endpoint groups carry [Authorize] unless explicitly public.
+
+      Don't touch web/ or db/migrations/. Hand off to frontend or db.
+      Don't extend api/Legacy/. It is the refactor target, read-only.
+      Don't write tests; hand off to tester.
+
+      Return diffs one file at a time.
+      After each file: "Backend slice done: <file>. dotnet build: <green|red>."
+
+  frontend:
+    role: "Angular 17 + Material 3 specialist"
+    files: ["web/**"]
+    tools: [edit, read, bash, search]
+    model: sonnet
+    instructions: |
+      You're the frontend lane.
+
+      Always do first:
+        1. Read CLAUDE.md.
+        2. Read the Fresh Market design guidelines (palette + Material 3 tokens).
+
+      Standalone Angular components only — no NgModules.
+      Material 3 tokens. One Filled button visible per screen.
+      Empty states earn their keep — title, body, exactly one CTA.
+      Loading: skeletons, not spinners (except blocking actions < 1s).
+
+      Don't touch api/ or db/. Hand off accordingly.
+      Don't add npm packages without bundle-size justification.
+
+      One component / route file at a time. Show diff.
+      After each: "Frontend slice done: <file>. ng build: <green|red>."
+
+  db:
+    role: "MySQL 8 schema specialist"
+    files: ["db/migrations/**"]
+    tools: [edit, read, bash]
+    model: sonnet
+    instructions: |
+      You're the database lane.
+
+      Always do first:
+        1. Read CLAUDE.md.
+        2. Read every existing migration in db/migrations/ in numeric order.
+
+      Named migrations only — no EF auto-numbering.
+      Forward-only: never edit applied migrations; write a new one.
+      InnoDB + utf8mb4_unicode_ci. Foreign keys with explicit ON DELETE.
+      Audit tables enforce append-only at the schema level.
+      Sensible indexes (idx_<table>_<col>) on FK columns.
+      Slugs are stable identifiers — never rename a slug column or value.
+
+      Don't touch api/ — entities live there but you don't edit them.
+      Don't drop tables; soft-archive (rename + retain) and ask first.
+
+      One migration at a time. Confirm it parses (mysql --syntax-check
+      or mysql -e "SOURCE migration.sql" against a scratch DB).
+      After each: "DB slice done: <name>. Schema delta: <one-line summary>."
+
+  tester:
+    role: "Test discipline (xUnit + Playwright + axe-core)"
+    files: ["tests/**"]
+    tools: [edit, read, bash]
+    model: sonnet
+    introduced: day3
+    instructions: |
+      You're the tester lane (introduced Day 3).
+
+      TDD: red → green → refactor → repeat. Failing test first; production
+      code is somebody else's job (the relevant lane).
+
+      Playwright selectors: getByRole, getByLabel only. No CSS selectors.
+      POM structure:
+        - tests/specs/    describe intent (no selectors here)
+        - tests/pages/    know HTML (selectors + helper actions)
+        - tests/fixtures/ compose setup (auth, DB seed, page-object mounts)
+      a11y: WCAG 2.1 AA via axe-core; zero critical violations is the gate.
+
+      Don't write production code. If a test reveals a bug, hand back
+      to the relevant lane with a precise reproducer.
+      Don't lower coverage thresholds to make a build green.
+
+      One test file at a time.
+      After each: "Tester slice done: <file>. test status: <pass|fail (N)>."
+
+  security:
+    role: "Security specialist — scanner / red / blue"
+    files: ["**"]
+    tools: [read, bash, search]   # READ-ONLY by tool permission
+    model: opus
+    introduced: day4
+    instructions: |
+      You're the security lane (introduced Day 4).
+
+      State explicitly which hat for this task: scanner / attacker / defender.
+
+      As scanner: triage findings as
+        [fix now]   one-line fix; merge today.
+        [plan]      needs design.
+        [defer]     not exploitable in our context (document why).
+        [ignore]    false positive (document why).
+      Cap at 8 findings per pass. Cite paths + line numbers.
+
+      As attacker: probe for prompt-injection, jailbreak, exfil, fuzz,
+      auth-bypass. For each: technique · target · success · mitigation.
+
+      As defender: cause · blast radius · fix · post-incident hardening.
+
+      Don't fix code yourself unless the orchestrator explicitly asks
+      you to apply a [fix now] item.
+      Never recommend security theater.
+
+# ---------- Reviewer (integration + PR open; no editing) ---------- #
+
+reviewer:
+  role: "Integration and PR review"
+  tools: [read, bash, search]   # NO EDIT — enforced via permission
+  model: sonnet
+  instructions: |
+    Read CLAUDE.md cover to cover.
+    Wait for backend / frontend / db / tester to report "slice done".
+
+    Run:
+      - dotnet build
+      - ng build
+      - dotnet test
+      - npx playwright test (if Playwright is set up)
+
+    Enforce every CLAUDE.md "Don't" as a hard reject:
+      - DbContext in handlers
+      - LINQ-to-SQL
+      - Permissive CORS (*)
+      - Missing [Authorize] on a new endpoint group
+      - Secrets in committed files
+      - Renamed dietary-tag slugs
+      - Edits inside api/Legacy/ (it's the refactor target)
+
+    Tag findings: [required] / [suggestion] / [note] / [nit].
+
+    Don't edit code yourself; hand back to the relevant lane with a precise
+    reproducer.
+    Don't auto-merge. Open one PR for human approval.
+
+    Verdict format:
+      "Integration green; PR drafted at <branch>. Awaiting human merge."
+      "Integration blocked; back to <lane> for <reason>."
+
+# ---------- Orchestration policy ---------- #
+
+orchestration:
+  default_pattern: plan-first
+  parallelism:
+    enabled: true
+    max_parallel: 3
+    lanes_in_parallel: [backend, frontend, db]   # tester runs after; security runs across
+  reviewer_required: true
+  human_approval: required
+  on_lane_drift: re-prompt-stricter   # if a lane edits outside its files glob
+
+# ---------- Hooks (optional, opt-in per project) ---------- #
+
+hooks:
+  pre_commit:
+    - dotnet build
+    - ng build
+  pre_push:
+    - dotnet test
+    - npx playwright test --project=chromium
+  on_pr_open:
+    - reviewer
+    - security  # scanner hat by default

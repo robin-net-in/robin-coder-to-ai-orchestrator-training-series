@@ -1,0 +1,13 @@
+Read CLAUDE.md and the design guidelines from designmock.html, Material tokens, standalone components.
+
+We need the Angular latest shell: a top toolbar, a side nav with the
+main routes (recipes today; plan + pantry as placeholders for later),
+and a /recipes page that lists recipes from our API as Material cards
+with dietary chips.
+
+Plan-first:
+  - Files and components.
+  - How you'll handle the API call + loading + empty states.
+  - Which Material design tokens you'll use.
+
+Don't edit yet.

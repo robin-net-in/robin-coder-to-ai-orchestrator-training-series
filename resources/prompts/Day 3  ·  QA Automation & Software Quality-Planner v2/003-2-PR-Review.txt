@@ -1,0 +1,16 @@
+# Step 1 - capture the diff:
+git diff v0..v1 --unified=3 -- api/ web/ db/ > /tmp/v1-diff.patch
+
+# Step 2 - feed to the agent:
+You're a senior engineer reviewing a PR. Read CLAUDE.md first —
+every comment must cite a CLAUDE.md rule when relevant.
+
+Tag findings as:
+  [suggestion]   nice-to-have, non-blocking.
+  [note]         observation; no action required.
+  [required]     must fix before merge.
+  [nit]          minor style or tone.
+
+No auto-merge. Output reads like inline PR comments.
+
+<paste diff>

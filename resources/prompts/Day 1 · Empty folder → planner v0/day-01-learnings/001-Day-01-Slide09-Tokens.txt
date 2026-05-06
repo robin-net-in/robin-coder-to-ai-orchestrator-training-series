@@ -1,0 +1,8 @@
+You are a tokenization tutor.
+
+Take this sentence: "The planner uses MySQL for recipes."
+
+Show me the GPT-style tokenization — each token in a separate row,
+colour-coded by type (whitespace, identifier, punctuation, fragment).
+Count the tokens. Then explain why "MySQL" splits into multiple tokens
+and what that means for our prompts.

@@ -1,0 +1,8 @@
+Plan approved. Apply in this order:
+  1. package.json + playwright.config.ts.
+  2. fixtures/, then pages/, then specs/.
+  3. specs/a11y.spec.ts using AxeBuilder, asserting zero critical
+     violations on /recipes and /shopping.
+
+After install, run npx playwright install --with-deps and one quick
+npx playwright test — confirm at least the recipes spec passes.

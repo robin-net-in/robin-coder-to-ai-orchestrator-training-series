@@ -1,0 +1,8 @@
+Spawn the tester sub-agent.
+
+Generate three skeleton files (failing tests with TODO bodies):
+  - tests/MealPlanner.Api.Tests/PantryTests.cs   (xUnit, covers POST/DELETE)
+  - tests/playwright/specs/pantry.spec.ts        (POM via PantryPage)
+  - tests/playwright/specs/pantry.a11y.spec.ts   (uses @axe-core/playwright)
+
+Skeletons only. Don't fix the failures — those are slice T07-T12 work for Day 5.

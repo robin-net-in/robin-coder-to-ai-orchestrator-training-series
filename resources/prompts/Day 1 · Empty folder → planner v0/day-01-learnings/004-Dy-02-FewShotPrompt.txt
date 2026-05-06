@@ -1,0 +1,168 @@
+Extract a single recipe from messy HTML.
+
+Return only valid JSON in this format:
+{
+  "name": "",
+  "ingredients": [],
+  "steps": [],
+  "tags": []
+}
+
+Example 1:
+
+HTML:
+<html>
+<body>
+<h1>Aloo Paratha</h1>
+<div class="ads">Download our app!</div>
+<h2>Ingredients</h2>
+<ul>
+  <li>2 cups wheat flour</li>
+  <li>2 boiled potatoes</li>
+  <li>Salt</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+  <li>Knead the flour into dough.</li>
+  <li>Prepare potato filling.</li>
+  <li>Stuff, roll, and cook on tawa.</li>
+</ol>
+<p>Tags: Indian, Breakfast, Vegetarian</p>
+</body>
+</html>
+
+JSON:
+{
+  "name": "Aloo Paratha",
+  "ingredients": [
+    "2 cups wheat flour",
+    "2 boiled potatoes",
+    "Salt"
+  ],
+  "steps": [
+    "Knead the flour into dough.",
+    "Prepare potato filling.",
+    "Stuff, roll, and cook on tawa."
+  ],
+  "tags": [
+    "Indian",
+    "Breakfast",
+    "Vegetarian"
+  ]
+}
+
+Example 2:
+
+HTML:
+<html>
+<body>
+<header>Food Blog Weekly</header>
+<h1>Tomato Rasam</h1>
+<p>This soup is perfect for rainy days.</p>
+<div class="sponsored">Sponsored spice mix advertisement</div>
+<section>
+<h3>You need:</h3>
+<p>- 2 tomatoes</p>
+<p>- 1 tsp pepper</p>
+<p>- 1 tsp cumin</p>
+<p>- Tamarind water</p>
+<p>- Salt</p>
+</section>
+<section>
+<h3>Cooking method:</h3>
+<p>1. Crush pepper and cumin.</p>
+<p>2. Boil tomatoes with tamarind water.</p>
+<p>3. Add spices and simmer.</p>
+<p>4. Serve hot.</p>
+</section>
+<div>Category: South Indian | Soup | Vegetarian</div>
+</body>
+</html>
+
+JSON:
+{
+  "name": "Tomato Rasam",
+  "ingredients": [
+    "2 tomatoes",
+    "1 tsp pepper",
+    "1 tsp cumin",
+    "Tamarind water",
+    "Salt"
+  ],
+  "steps": [
+    "Crush pepper and cumin.",
+    "Boil tomatoes with tamarind water.",
+    "Add spices and simmer.",
+    "Serve hot."
+  ],
+  "tags": [
+    "South Indian",
+    "Soup",
+    "Vegetarian"
+  ]
+}
+
+Now do this one:
+
+HTML:
+<html>
+<head>
+  <title>Kitchen Notes - Kerala Vegetable Stew</title>
+</head>
+<body>
+  <nav>
+    <a>Home</a>
+    <a>Recipes</a>
+    <a>About</a>
+  </nav>
+
+  <div class="popup">
+    Subscribe now and get 10 free recipes!
+  </div>
+
+  <main>
+    <h1>Kerala Vegetable Stew</h1>
+
+    <p>
+      This mild coconut-based stew is commonly served with appam.
+      The story behind this recipe goes back to Sunday breakfasts at home.
+    </p>
+
+    <div class="ad">
+      Advertisement: Buy organic coconut milk here.
+    </div>
+
+    <section class="recipe-body">
+      <h2>What you’ll need</h2>
+      <p>1 cup mixed vegetables, chopped</p>
+      <p>1 potato, cubed</p>
+      <p>1 carrot, sliced</p>
+      <p>1 onion, thinly sliced</p>
+      <p>2 green chilies, slit</p>
+      <p>1 inch ginger, sliced</p>
+      <p>1 cup thin coconut milk</p>
+      <p>1/2 cup thick coconut milk</p>
+      <p>1 tbsp coconut oil</p>
+      <p>Curry leaves</p>
+      <p>Salt to taste</p>
+
+      <h2>How to cook</h2>
+      <p>Step 1: Heat coconut oil in a pan.</p>
+      <p>Step 2: Add onion, ginger, green chilies, and curry leaves.</p>
+      <p>Step 3: Add vegetables and potato.</p>
+      <p>Step 4: Pour thin coconut milk and cook until vegetables are soft.</p>
+      <p>Step 5: Add thick coconut milk and salt.</p>
+      <p>Step 6: Simmer gently for 2 minutes without boiling.</p>
+      <p>Step 7: Serve warm with appam.</p>
+    </section>
+
+    <aside>
+      You may also like: Idiyappam, Kadala Curry, Puttu
+    </aside>
+
+    <footer>
+      Tags: Kerala, Vegetarian, Coconut Milk, Breakfast
+    </footer>
+  </main>
+</body>
+</html>

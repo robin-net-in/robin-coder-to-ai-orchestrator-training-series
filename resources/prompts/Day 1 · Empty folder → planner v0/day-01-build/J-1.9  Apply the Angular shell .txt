@@ -1,0 +1,2 @@
+
+Plan approved. Apply. After all files, run npm install + ng build and paste the result.

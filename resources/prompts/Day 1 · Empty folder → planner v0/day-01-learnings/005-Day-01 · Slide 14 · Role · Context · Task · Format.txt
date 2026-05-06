@@ -1,0 +1,9 @@
+Take this sloppy prompt:
+
+  "add a calorie display to the recipes page"
+
+Rewrite it in proper R-C-T-F form for our planner project. Show all
+four parts labelled. The Role and Context can quote CLAUDE.md.
+
+After rewriting, explain in one sentence what the agent will do
+differently with the structured version vs. the sloppy one.

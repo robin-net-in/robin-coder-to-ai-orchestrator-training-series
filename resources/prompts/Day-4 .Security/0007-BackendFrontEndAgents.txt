@@ -1,0 +1,11 @@
+Spawn backend and frontend sub-agents in parallel.
+
+  backend  -> implement api/Endpoints/PantryEndpoints.cs with [Authorize].
+              Use IRepository pattern (no direct DbContext).
+              Endpoints: GET /pantry, POST /pantry/items, DELETE /pantry/items/{id}.
+
+  frontend -> build web/src/app/pantry/pantry-list.component.ts (standalone).
+              Use Material: MatTable, MatButton, MatIcon, MatDialog.
+              Wire to /pantry with the existing AuthInterceptor.
+
+Each agent: produce a diff, dotnet/ng build green, then stop. No tests yet.

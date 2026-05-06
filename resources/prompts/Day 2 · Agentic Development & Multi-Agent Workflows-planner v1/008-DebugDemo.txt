@@ -1,0 +1,9 @@
+# Step 1 - reproduce the trace:
+dotnet test --filter ReproduceSlide22Trace 2>&1 | tee /tmp/trace.txt
+# Step 2 - paste the trace into the agent:
+# (verbatim, line numbers and all - don't summarise)
+I just got this trace from a test. Read it. Ground in the relevant
+files (use @workspace + embedding). Propose the minimal fix plus the
+missing test that should have caught it.
+Don't apply the fix yet — show me the proposal.
+<paste trace here>
