@@ -168,7 +168,7 @@ public class PlannerDbContext : DbContext
             e.ToTable("shopping_lists");
             e.HasKey(x => x.Id);
             e.Property(x => x.Id).HasColumnName("id").ValueGeneratedOnAdd();
-            e.Property(x => x.PlanId).HasColumnName("plan_id");
+            e.Property(x => x.PlanId).HasColumnName("plan_id").IsRequired(false);
             e.Property(x => x.Name).HasColumnName("name").HasMaxLength(120).IsRequired();
             e.Property(x => x.GeneratedAt).HasColumnName("generated_at").HasColumnType("datetime(3)")
                 .HasDefaultValueSql("CURRENT_TIMESTAMP(3)");
@@ -178,6 +178,7 @@ public class PlannerDbContext : DbContext
             e.HasOne(x => x.Plan)
              .WithMany(p => p.ShoppingLists)
              .HasForeignKey(x => x.PlanId)
+             .IsRequired(false)
              .OnDelete(DeleteBehavior.Cascade)
              .HasConstraintName("fk_shopping_lists_plan");
 

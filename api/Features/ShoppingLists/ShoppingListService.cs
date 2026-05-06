@@ -101,7 +101,7 @@ public sealed class ShoppingListService
 
         return lists.Select(sl => new ShoppingListSummaryDto(
             (long)sl.Id,
-            (long)sl.PlanId,
+            (long)(sl.PlanId ?? 0),
             sl.Name,
             sl.GeneratedAt,
             sl.Items.Count)).ToList();
@@ -127,7 +127,7 @@ public sealed class ShoppingListService
                 i.IsPurchased))
             .ToList();
 
-        return new ShoppingListDto((long)sl.Id, (long)sl.PlanId, sl.Name, sl.GeneratedAt, items);
+        return new ShoppingListDto((long)sl.Id, (long)(sl.PlanId ?? 0), sl.Name, sl.GeneratedAt, items);
     }
 
     public async Task<bool> UpdateItemPurchasedAsync(long listId, long itemId, bool isPurchased, CancellationToken ct)
