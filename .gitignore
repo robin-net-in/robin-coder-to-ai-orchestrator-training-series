@@ -6,7 +6,6 @@
 *.userprefs
 appsettings.*.json
 !appsettings.json
-!appsettings.Development.json
 
 # --- Node / Angular ---
 node_modules/
