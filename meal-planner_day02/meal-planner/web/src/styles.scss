@@ -1,0 +1,101 @@
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+@include mat.core();
+
+$emerald-palette: (
+  50:  #ecfdf5,
+  100: #d1fae5,
+  200: #a7f3d0,
+  300: #6ee7b7,
+  400: #34d399,
+  500: #10b981,
+  600: #059669,
+  700: #047857,
+  800: #065f46,
+  900: #064e3b,
+  contrast: (
+    50:  rgba(0,0,0,0.87),
+    100: rgba(0,0,0,0.87),
+    200: rgba(0,0,0,0.87),
+    300: rgba(0,0,0,0.87),
+    400: rgba(0,0,0,0.87),
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+  ),
+);
+
+$blue-palette: (
+  50:  #eff6ff,
+  100: #dbeafe,
+  200: #bfdbfe,
+  300: #93c5fd,
+  400: #60a5fa,
+  500: #3b82f6,
+  600: #2563eb,
+  700: #1d4ed8,
+  800: #1e40af,
+  900: #1e3a8a,
+  contrast: (
+    50:  rgba(0,0,0,0.87),
+    100: rgba(0,0,0,0.87),
+    200: rgba(0,0,0,0.87),
+    300: rgba(0,0,0,0.87),
+    400: rgba(0,0,0,0.87),
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+  ),
+);
+
+$savor-primary: mat.define-palette($emerald-palette, 500, 100, 700);
+$savor-accent:  mat.define-palette($blue-palette, 500, 200, 700);
+$savor-warn:    mat.define-palette(mat.$red-palette);
+
+$savor-typography: mat.define-typography-config(
+  $font-family: '"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+);
+
+$savor-theme: mat.define-light-theme((
+  color: (primary: $savor-primary, accent: $savor-accent, warn: $savor-warn),
+  typography: $savor-typography,
+  density: 0,
+));
+
+@include mat.all-component-themes($savor-theme);
+
+html {
+  color-scheme: light;
+
+  --savor-gradient: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  --savor-emerald-50:  #ecfdf5;
+  --savor-emerald-100: #d1fae5;
+  --savor-emerald-200: #a7f3d0;
+  --savor-emerald-500: #10b981;
+  --savor-emerald-600: #059669;
+  --savor-emerald-700: #047857;
+  --savor-slate-50:    #f8fafc;
+  --savor-slate-200:   #e2e8f0;
+  --savor-slate-500:   #64748b;
+  --savor-slate-700:   #334155;
+  --savor-slate-900:   #0f172a;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--savor-slate-50);
+  color: var(--savor-slate-900);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+a { color: inherit; text-decoration: none; }

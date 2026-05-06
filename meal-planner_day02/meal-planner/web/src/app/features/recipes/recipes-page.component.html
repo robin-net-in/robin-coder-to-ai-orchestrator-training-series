@@ -1,0 +1,53 @@
+@if (store.loading() && store.recipes().length > 0) {
+  <mat-progress-bar mode="indeterminate" class="top-progress" />
+}
+
+<header class="page-header">
+  <div>
+    <h1 class="title">My Recipes</h1>
+    <p class="subtitle">Filter by dietary tags to find what fits your plan.</p>
+  </div>
+</header>
+
+<section class="filters" aria-label="Dietary filters">
+  <mat-chip-listbox multiple>
+    @for (tag of seedTags; track tag) {
+      <mat-chip-option
+        [selected]="isSelected(tag)"
+        (selectionChange)="onTagToggle(tag)">
+        {{ tag }}
+      </mat-chip-option>
+    }
+  </mat-chip-listbox>
+  @if (store.filterTags().length > 0) {
+    <button mat-button (click)="store.clearFilters()">Clear filters</button>
+  }
+</section>
+
+@if (store.loading() && store.recipes().length === 0) {
+  <div class="grid">
+    @for (_ of skeletonSlots; track $index) {
+      <app-loading-skeleton />
+    }
+  </div>
+} @else if (store.error()) {
+  <app-empty-state
+    icon="error_outline"
+    title="Couldn't load recipes"
+    [body]="store.error() ?? ''">
+    <button mat-flat-button color="primary" (click)="store.load()">Retry</button>
+  </app-empty-state>
+} @else if (store.isEmpty()) {
+  <app-empty-state
+    icon="restaurant_menu"
+    title="No recipes match your filters"
+    body="Try clearing filters or seeding some demo recipes.">
+    <button mat-flat-button color="primary" (click)="store.clearFilters()">Clear filters</button>
+  </app-empty-state>
+} @else {
+  <div class="grid">
+    @for (recipe of store.recipes(); track recipe.slug) {
+      <app-recipe-card [recipe]="recipe" />
+    }
+  </div>
+}
